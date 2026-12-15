@@ -45,8 +45,9 @@ addEventListener('scroll', () => {
 /* =================== BARRA, MENÚ Y BOTÓN FIJO =================== */
 (function barra() {
   const b = $('[data-barra]'), f = $('[data-fijo]');
-  let vHero = true, vRes = false;
-  const pintar = () => { b.classList.toggle('ver', !vHero); f.classList.toggle('ver', !vHero && !vRes && !document.body.classList.contains('modal-on')); };
+  let vHero = true, vRes = false, vDatos = false;
+  const pintar = () => { b.classList.toggle('ver', !vHero); f.classList.toggle('ver', !vHero && !vRes && !(vDatos && celu()) && !document.body.classList.contains('modal-on')); };
+  new IntersectionObserver(([e]) => { vDatos = e.isIntersecting; pintar(); }, { threshold: 0 }).observe($('#llegar .datos'));
   new IntersectionObserver(([e]) => { vHero = e.isIntersecting; pintar(); }, { rootMargin: '0px 0px -55% 0px' }).observe($('.hero'));
   new IntersectionObserver(([e]) => { vRes = e.isIntersecting; pintar(); }, { threshold: 0.12 }).observe($('#reservar'));
   window.__pintarFijo = pintar;
