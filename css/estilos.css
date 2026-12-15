@@ -428,3 +428,36 @@ button.link-ola{border:0;background:none;cursor:pointer;font:500 17px/1 var(--sa
 .mapa .leaflet-control-attribution a{display:inline-block;padding:6px 0}
 .v-pista figure{position:relative}
 .v-pista img{max-height:calc(100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+
+/* ===== ajustes tras la revisión ===== */
+h3{margin:0}
+button.btn-ola{border:0;font:600 17px/1 var(--sans);cursor:pointer}
+.barra{background:#fff8de}
+.barra-cta{display:inline-flex}
+@media (max-width:519px){.barra-marca span{display:none}.barra{gap:12px}}
+.pf-btn{position:absolute;inset:0;width:100%;height:100%}
+.pf img{position:absolute;inset:0}
+.ha-foto img{object-position:50% 40%}
+@media (min-width:900px){
+  .res{align-items:stretch}
+  .cal{display:flex;flex-direction:column;justify-content:center}
+  .ficha{position:static}
+  /* WOW: la torre a la izquierda y cada piso en una franja entera */
+  .ca-torre{--tw:120px;max-width:1240px}
+  .ca-cielo,.ca-agua{margin-left:0;margin-right:0}
+  .ca-agua{margin-left:-15px}
+  .piso,.piso.lado-der,.piso.lado-izq{grid-template-columns:var(--tw) minmax(0,300px) minmax(0,1fr);column-gap:clamp(28px,3.4vw,52px)}
+  .pz-tramo{grid-column:1;grid-row:1}
+  .lado-der .pz-txt,.lado-izq .pz-txt{grid-column:2;grid-row:1;text-align:left;padding-top:58px;padding-bottom:clamp(40px,4.4vw,64px)}
+  .lado-der .pz-txt .pz-d{margin-left:0}
+  .lado-der .pz-fotos,.lado-izq .pz-fotos,.pz-fotos.dos{grid-column:3;grid-row:1;padding-top:58px;padding-bottom:clamp(40px,4.4vw,64px);display:grid;gap:12px;
+    grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto;align-items:stretch}
+  .lado-der .pz-fotos.dos{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .pz-fotos .pf.f1,.lado-der .pz-fotos.dos .f1,.pz-fotos.dos .f1{grid-column:1;grid-row:1/3;aspect-ratio:auto;height:auto;min-height:340px;margin:0}
+  .pz-fotos .pf.f2,.lado-der .pz-fotos.dos .f2,.pz-fotos.dos .f2{grid-column:2;grid-row:1;aspect-ratio:auto;min-height:164px;margin:0}
+  .pz-fotos .pf.f3{grid-column:2;grid-row:2;aspect-ratio:auto;min-height:164px;margin:0;width:auto}
+  .piso:not(.tres) .pz-fotos .pf.f2{grid-row:1/3}
+  .p1 .pz-fotos .pf.f1{min-height:420px}
+  .ca-gav{left:calc(var(--tw) / 2)}
+}
+.u-card{grid-template-rows:auto 1fr}

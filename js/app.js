@@ -44,12 +44,10 @@ addEventListener('scroll', () => {
 
 /* =================== BARRA, MENÚ Y BOTÓN FIJO =================== */
 (function barra() {
-  const b = $('[data-barra]'), f = $('[data-fijo]');
-  let vHero = true, vRes = false, vDatos = false;
-  const pintar = () => { b.classList.toggle('ver', !vHero); f.classList.toggle('ver', !vHero && !vRes && !(vDatos && celu()) && !document.body.classList.contains('modal-on')); };
-  new IntersectionObserver(([e]) => { vDatos = e.isIntersecting; pintar(); }, { threshold: 0 }).observe($('#llegar .datos'));
+  const b = $('[data-barra]');
+  let vHero = true;
+  const pintar = () => { b.classList.toggle('ver', !vHero); };
   new IntersectionObserver(([e]) => { vHero = e.isIntersecting; pintar(); }, { rootMargin: '0px 0px -55% 0px' }).observe($('.hero'));
-  new IntersectionObserver(([e]) => { vRes = e.isIntersecting; pintar(); }, { threshold: 0.12 }).observe($('#reservar'));
   window.__pintarFijo = pintar;
 
   const menu = $('[data-menu]');
@@ -137,7 +135,7 @@ const fmtLargo = f => f.toLocaleDateString('es-AR', { weekday: 'long', day: 'num
   let ancho = celu(); addEventListener('resize', () => { if (celu() !== ancho) { ancho = celu(); pintarCal(); } }, { passive: true });
 
   function render() {
-    $('[data-r-llega]').textContent = est.llega ? fmtDia(est.llega) : 'Elegí el día';
+    $('[data-r-llega]').textContent = est.llega ? fmtDia(est.llega) : '—';
     $('[data-r-sale]').textContent = est.sale ? fmtDia(est.sale) : '—';
     const noches = est.llega && est.sale ? Math.round((est.sale - est.llega) / 864e5) : 0;
     $('[data-r-noches]').textContent = noches || '—';
@@ -326,7 +324,7 @@ vp.addEventListener('pointerdown', e => {
 
 /* =================== GALERÍA =================== */
 (function galeria() {
-  const G = [{ id: 'pileta', n: 'La pileta', f: 7 }, { id: 'desayuno', n: 'El desayuno', f: 9 }, { id: 'jardin', n: 'Jardín y noches', f: 6 }, { id: 'adentro', n: 'Adentro', f: 4 }];
+  const G = [{ id: 'pileta', n: 'La pileta', f: 5 }, { id: 'desayuno', n: 'El desayuno', f: 9 }, { id: 'jardin', n: 'Jardín y noches', f: 6 }, { id: 'adentro', n: 'Adentro', f: 4 }];
   const chips = $('[data-chips]'), mos = $('[data-mosaico]'), ver = $('[data-gal-ver]');
   let act = 0, movido = false;
   chips.innerHTML = G.map((g, i) => `<button class="chip" type="button" role="tab" aria-selected="${!i}" data-i="${i}">${g.n}<small>${g.f}</small></button>`).join('');
