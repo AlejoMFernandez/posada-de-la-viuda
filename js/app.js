@@ -61,15 +61,16 @@ addEventListener('scroll', () => {
 
 /* =================== HABITACIONES (datos) =================== */
 const HAB = {
-  bal: { nombre: 'Doble con balcón', corto: 'Doble con balcón', k: 'Con balcón propio', fotos: 7,
-    desc: 'Cabecero de tablas pintadas y colchas coral, con balcón propio y mesita afuera. Algunas miran a la pileta.',
-    tags: ['Cama doble', 'Balcón propio', 'Aire acondicionado', 'Baño privado'] },
-  tab: { nombre: 'Doble de tablas', corto: 'Doble de tablas', k: 'Madera pintada', fotos: 5,
-    desc: 'La de las cabeceras de madera pintada en franjas, con los colores de la costa, luz cálida y mucho silencio.',
-    tags: ['Cama doble', 'Baño privado', 'Aire acondicionado', 'Wi-Fi'] },
-  tur: { nombre: 'Doble turquesa', corto: 'Doble turquesa', k: 'Al jardín', fotos: 5,
-    desc: 'Cabecero turquesa, acolchado floreado y ventanal al jardín. Con heladerita y tele.',
-    tags: ['Cama doble', 'Frigobar', 'Tele', 'Aire acondicionado'] },
+  bal: { nombre: 'Doble con balcón', corto: 'Doble con balcón', k: 'Balcón propio', fotos: 7,
+    s: [['bal-s1', 0], ['bal-s2', 2], ['bal-s3', 4], ['bal-s4', 6]],
+    desc: 'Cabecero turquesa, acolchado floreado y balcón propio con mesa y sillas mirando al jardín y la pileta. Con heladerita, tele y pava.',
+    tags: ['1 cama doble', 'Balcón propio', 'Aire acondicionado', 'Baño privado'] },
+  est: { nombre: 'Doble estándar', corto: 'Doble estándar', k: 'Tablas pintadas', fotos: 4,
+    desc: 'Cabecero de tablas pintadas con los colores de la costa, lámparas cálidas y un rincón de madera para el mate.',
+    tags: ['1 cama doble', 'Baño privado', 'Wi-Fi', 'Desayuno incluido'] },
+  peq: { nombre: 'Doble pequeña', corto: 'Doble pequeña', k: 'La más chica', fotos: 5,
+    desc: 'Chica y cálida: cabecero verde agua, estante de madera, tele y aire acondicionado. Ideal para una escapada.',
+    tags: ['1 cama doble', 'Baño privado', 'Tele', 'Aire acondicionado'] },
 };
 const est = { u: 'bal', cant: 1, llega: null, sale: null };
 const oyentes = [];
@@ -130,6 +131,15 @@ const fmtLargo = f => f.toLocaleDateString('es-AR', { weekday: 'long', day: 'num
     pintarCal(); render();
     if (est.sale && celu()) setTimeout(() => irA($('.ficha'), 'center'), 260);
   });
+  const limpiarPre = () => $$('.dia.pre, .dia.pre-fin, .dia.previendo', cont).forEach(d => d.classList.remove('pre', 'pre-fin', 'previendo'));
+  cont.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch' || !est.llega || est.sale) return;
+    const b = e.target.closest('.dia'); limpiarPre();
+    if (!b || b.disabled) return;
+    const t = +b.dataset.t, t0 = +est.llega; if (t <= t0) return;
+    $$('.dia', cont).forEach(d => { const x = +d.dataset.t; if (x > t0 && x < t) d.classList.add('pre'); else if (x === t) d.classList.add('pre-fin'); else if (x === t0) d.classList.add('previendo'); });
+  });
+  cont.addEventListener('pointerleave', limpiarPre);
   $('[data-prev]').addEventListener('click', () => { mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1); pintarCal(); });
   $('[data-next]').addEventListener('click', () => { mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1); pintarCal(); });
   let ancho = celu(); addEventListener('resize', () => { if (celu() !== ancho) { ancho = celu(); pintarCal(); } }, { passive: true });
@@ -218,13 +228,14 @@ function carrusel(box, pista, n, alTocar) {
 /* =================== HABITACIONES (tarjetas) =================== */
 function irAHab(u) { const c = $(`.u-card[data-u="${u}"]`); irA(c); c.classList.add('brilla'); setTimeout(() => c.classList.remove('brilla'), 1800); }
 function irAReserva(u) { setHab(u); irA($('#reservar')); }
+const cuadros = id => HAB[id].s || Array.from({ length: HAB[id].fotos }, (_, k) => [`${id}-${k + 1}-t`, k]);
 (function habitaciones() {
   const cont = $('[data-unidades]');
   cont.innerHTML = Object.entries(HAB).map(([id, H]) => `
     <article class="u-card rv" data-u="${id}">
       <div class="u-fotos" role="group" aria-roledescription="carrusel" aria-label="Fotos de la habitación ${H.nombre}">
-        <div class="pista">${Array.from({ length: H.fotos }, (_, k) => `<div class="marco carga-f"><img class="img-f" src="img/u/${id}-${k + 1}-t.webp" alt="${H.nombre}, foto ${k + 1}" width="760" height="570" loading="lazy" decoding="async" draggable="false"></div>`).join('')}</div>
-        <span class="cont"></span><div class="puntos">${'<i></i>'.repeat(H.fotos)}</div>
+        <div class="pista">${cuadros(id).map(([f], k) => `<div class="marco carga-f"><img class="img-f" src="img/u/${f}.webp" alt="${H.nombre}, foto ${k + 1}" width="760" height="570" loading="lazy" decoding="async" draggable="false"></div>`).join('')}</div>
+        <span class="cont"></span><div class="puntos">${'<i></i>'.repeat(cuadros(id).length)}</div>
         <button class="fl izq" type="button" aria-label="Foto anterior">${ICO.izq}</button><button class="fl der" type="button" aria-label="Foto siguiente">${ICO.der}</button>
       </div>
       <div class="u-info">
@@ -239,8 +250,9 @@ function irAReserva(u) { setHab(u); irA($('#reservar')); }
     const id = card.dataset.u, H = HAB[id], box = $('.u-fotos', card);
     $$('img', box).forEach(im => cargaImg(im, im.parentElement));
     const fotos = Array.from({ length: H.fotos }, (_, k) => `img/u/${id}-${k + 1}.webp`);
-    const car = carrusel(box, $('.pista', box), H.fotos, i => abrirVisor(H.nombre, fotos, i, id));
-    $('[data-todas]', card).addEventListener('click', () => abrirVisor(H.nombre, fotos, car.i, id));
+    const cs = cuadros(id);
+    const car = carrusel(box, $('.pista', box), cs.length, i => abrirVisor(H.nombre, fotos, cs[i][1], id));
+    $('[data-todas]', card).addEventListener('click', () => abrirVisor(H.nombre, fotos, cs[car.i][1], id));
     $('[data-fechas]', card).addEventListener('click', () => irAReserva(id));
     io.observe(card);
   });
@@ -318,19 +330,19 @@ vp.addEventListener('pointerdown', e => {
   // tocar una foto la abre completa (opcional), con las fotos de su piso
   $$('.piso', torre).forEach(piso => {
     const imgs = $$('.pf img', piso), tit = $('.pz-h', piso).textContent;
-    imgs.forEach((im, k) => { im.closest('.pf').classList.add('carga-f'); cargaImg(im, im.closest('.pf')); im.closest('.pf-btn').addEventListener('click', () => abrirVisor(tit, imgs.map(x => x.getAttribute('src')), k)); });
+    imgs.forEach((im, k) => { im.closest('.pf').classList.add('carga-f'); cargaImg(im, im.closest('.pf')); im.closest('.pf-btn').addEventListener('click', () => abrirVisor(tit, imgs.map(x => x.dataset.full || x.getAttribute('src')), k)); });
   });
 })();
 
 /* =================== GALERÍA =================== */
 (function galeria() {
-  const G = [{ id: 'pileta', n: 'La pileta', f: 5 }, { id: 'desayuno', n: 'El desayuno', f: 9 }, { id: 'jardin', n: 'Jardín y noches', f: 6 }, { id: 'adentro', n: 'Adentro', f: 4 }];
+  const G = [{ id: 'pileta', n: 'La pileta', f: 9 }, { id: 'desayuno', n: 'El desayuno', f: 5 }, { id: 'jardin', n: 'Jardín y noches', f: 12 }, { id: 'jacuzzi', n: 'Jacuzzi y tina', f: 5 }];
   const chips = $('[data-chips]'), mos = $('[data-mosaico]'), ver = $('[data-gal-ver]');
   let act = 0, movido = false;
   chips.innerHTML = G.map((g, i) => `<button class="chip" type="button" role="tab" aria-selected="${!i}" data-i="${i}">${g.n}<small>${g.f}</small></button>`).join('');
   function pintar(anim) {
     const g = G[act], n = celu() ? g.f : Math.min(5, g.f);
-    mos.innerHTML = Array.from({ length: n }, (_, k) => `<button class="g-f carga-f${anim ? ' entra' : ''}" type="button" data-k="${k}" style="--dl:${k * 70}ms" aria-label="${g.n}, foto ${k + 1}"><img class="img-f" src="img/g/${g.id}-${k + 1}${!celu() && k === 0 ? '' : '-t'}.webp" alt="" width="600" height="750" loading="lazy" decoding="async">${!celu() && k === 4 && g.f > 5 ? `<span class="g-mas">+${g.f - 5} fotos</span>` : ''}</button>`).join('');
+    mos.innerHTML = Array.from({ length: n }, (_, k) => `<button class="g-f carga-f${anim ? ' entra' : ''}" type="button" data-k="${k}" style="--dl:${k * 70}ms" aria-label="${g.n}, foto ${k + 1}"><img class="img-f" src="img/g/${g.id}-${k + 1}${!celu() && k === 0 ? '-g' : '-t'}.webp" alt="" width="640" height="480" loading="lazy" decoding="async">${!celu() && k === 4 && g.f > 5 ? `<span class="g-mas">+${g.f - 5} fotos</span>` : ''}</button>`).join('');
     $$('img', mos).forEach(im => cargaImg(im, im.parentElement));
     ver.textContent = `Ver las ${g.f} fotos`; mos.scrollLeft = 0;
     $$('.chip', chips).forEach((b, i) => b.setAttribute('aria-selected', String(i === act)));

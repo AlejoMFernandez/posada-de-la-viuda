@@ -461,3 +461,31 @@ button.btn-ola{border:0;font:600 17px/1 var(--sans);cursor:pointer}
   .ca-gav{left:calc(var(--tw) / 2)}
 }
 .u-card{grid-template-rows:auto 1fr}
+
+/* ===== fotos sin recortar: todas las cajas en 4:3, como las fotos ===== */
+.u-fotos{aspect-ratio:4/3}
+.g-f{aspect-ratio:4/3}
+@media (max-width:899px){
+  .piso,.piso.tres{grid-template-areas:"t x x" "t a a" "t b c"}
+  .pf.f1,.pf.f2,.pf.f3,.piso:not(.tres) .pf.f1,.piso:not(.tres) .pf.f2{aspect-ratio:4/3}
+  .piso.tres .pf.f1{margin:0 0 10px}.piso.tres .pf.f2{margin:0 5px 0 0}.piso.tres .pf.f3{margin:0 0 0 5px}
+}
+@media (min-width:900px){
+  .mosaico{height:auto;grid-template-rows:auto auto}
+  .g-f{aspect-ratio:4/3}
+  .g-f:first-child{aspect-ratio:auto}
+  .lado-der .pz-fotos,.lado-izq .pz-fotos,.pz-fotos.dos,.lado-der .pz-fotos.dos{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}
+  .pz-fotos .pf.f1,.lado-der .pz-fotos.dos .f1,.pz-fotos.dos .f1,.p1 .pz-fotos .pf.f1{grid-column:1;grid-row:1/3;aspect-ratio:auto;min-height:0;height:auto}
+  .pz-fotos .pf.f2,.lado-der .pz-fotos.dos .f2,.pz-fotos.dos .f2,.piso:not(.tres) .pz-fotos .pf.f2{grid-column:2;grid-row:1;aspect-ratio:4/3;min-height:0}
+  .pz-fotos .pf.f3{grid-column:2;grid-row:2;aspect-ratio:4/3;min-height:0}
+}
+
+/* ===== calendario: vista previa del rango y hover que no borra el número ===== */
+.dia.pre{background:#e8f6f4;border-radius:0}
+.dia.pre-fin{background:#bfe3df;color:var(--tinta);border-radius:0 50% 50% 0}
+.dia.llega.sola.previendo{border-radius:50% 0 0 50%}
+@media (hover:hover){
+  .dia.llega:not(:disabled):hover,.dia.sale:not(:disabled):hover{background:#7d1a16;color:var(--crema)}
+  .dia.en:not(:disabled):hover,.dia.pre:not(:disabled):hover{background:#c9e9e5}
+  .dia.pre-fin:not(:disabled):hover{background:#bfe3df;color:var(--tinta)}
+}
